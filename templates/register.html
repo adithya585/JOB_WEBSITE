@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 col-lg-5">
+    <h1 class="h3 mb-4">Create account</h1>
+    {% if request.query_params.get('error') == 'exists' %}
+      <div class="alert alert-warning" role="alert">An account with that email already exists. Please login.</div>
+    {% endif %}
+    {% if request.query_params.get('error') == 'csrf' %}
+      <div class="alert alert-danger" role="alert">Session expired. Please try again.</div>
+    {% endif %}
+    <div class="card">
+      <div class="card-body">
+        <form method="post" action="/register">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select class="form-select" name="role">
+              <option value="viewer">Viewer</option>
+              <option value="poster">Post a job</option>
+            </select>
+          </div>
+          <div class="d-grid mb-2">
+            <button class="btn btn-primary" type="submit">Create account</button>
+          </div>
+          <div class="text-center small">
+            Already have an account? <a href="/login">Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

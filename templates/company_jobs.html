@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h1 class="h3 mb-0">Jobs{% if company %} · {{ company.name }}{% endif %}</h1>
+  <span class="text-muted">Role: {{ 'Post a job' if role == 'poster' else (role or 'viewer') }}</span>
+  </div>
+{% if company %}
+<div class="alert alert-info d-flex justify-content-between align-items-center" role="alert">
+  <div>Filtering by company: <strong>{{ company.name }}</strong></div>
+  <a class="btn btn-sm btn-outline-primary" href="/company/jobs">Clear filter</a>
+</div>
+{% endif %}
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Title</th>
+            <th scope="col">Company</th>
+            <th scope="col">Location</th>
+            <th scope="col">Type</th>
+            <th scope="col">Skills</th>
+            {% if role == 'poster' %}<th scope="col" class="text-end">Actions</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody>
+        {% for j in jobs %}
+          <tr>
+            <td>{{ j.id }}</td>
+            <td><a href="/jobs/{{ j.id }}" class="link-primary text-decoration-none">{{ j.title }}</a></td>
+            <td>{{ j.company.name if j.company else '-' }}</td>
+            <td>{{ j.location or '-' }}</td>
+            <td>{{ j.job_type or '-' }}</td>
+            <td>{{ j.skills or '-' }}</td>
+            {% if role == 'poster' %}
+            <td class="text-end">
+              <div class="d-inline-flex gap-2">
+                <a class="btn btn-sm btn-outline-secondary" href="/company/jobs/{{ j.id }}/edit">Edit</a>
+                <form method="post" action="/company/jobs/{{ j.id }}/delete" onsubmit="return confirm('Delete this job?');">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+                  <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+              </div>
+            </td>
+            {% endif %}
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted py-4">No jobs yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  </div>
+{% endblock %}

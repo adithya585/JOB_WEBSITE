@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h4 mb-3">Resume: {{ resume.filename }}</h1>
+<div class="mb-3">
+  <a class="btn btn-sm btn-primary" href="/account/resumes/{{ resume.id }}/download">Download</a>
+</div>
+<div class="card">
+  <div class="card-body">
+    <pre class="mb-0" style="white-space: pre-wrap">{{ resume.text or '(empty)' }}</pre>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+# Ignore local and build artifacts
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+.env
+.DS_Store
+.vscode
+.idea
+node_modules
+static/*

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h4 mb-3">Job Views: {{ job.title }}</h1>
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-sm table-striped mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Viewer Email</th>
+            <th>Viewer User ID</th>
+            <th>Viewed At</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for a in audits %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ a.viewer_email or '-' }}</td>
+            <td>{{ a.viewer_user_id or '-' }}</td>
+            <td>{{ a.created_at }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-4">No views yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

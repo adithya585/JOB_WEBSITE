@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <h1 class="h3 mb-4">Post a New Job</h1>
+    {% if request.query_params.get('error') == 'csrf' %}
+      <div class="alert alert-danger" role="alert">Your session expired. Please try submitting the form again.</div>
+    {% endif %}
+    {% if request.query_params.get('error') == 'need_company' %}
+      <div class="alert alert-warning" role="alert">
+        Please enter your company name to continue. If your company isn't registered yet, <a href="/company/register?next=/company/jobs/new">register it here</a>.
+      </div>
+    {% endif %}
+    {% if not companies %}
+      <div class="alert alert-info" role="alert">
+        You don't have any companies yet. <a href="/company/register?next=/company/jobs/new">Register a company</a> to post a job.
+      </div>
+    {% endif %}
+    <div class="card">
+      <div class="card-body">
+        <form method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <div class="mb-3">
+            <label class="form-label">Company</label>
+            <select name="company_id" class="form-select" required {% if not companies %}disabled{% endif %}>
+              <option value="" selected disabled>Select your company</option>
+              {% for c in companies %}
+                <option value="{{ c.id }}">{{ c.name }}</option>
+              {% endfor %}
+            </select>
+            <div class="form-text">
+              Not the right company? <a href="/company/register?next=/company/jobs/new">Register/Add another company</a>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Title</label>
+            <input type="text" name="title" required class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input type="text" name="location" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Type</label>
+            <input type="text" name="job_type" placeholder="Full-time, Internship..." class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Skills (comma-separated)</label>
+            <input type="text" name="skills" placeholder="python, sql, fastapi" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" rows="6" class="form-control"></textarea>
+          </div>
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary" {% if not companies %}disabled{% endif %}>Create Job</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  </div>
+{% endblock %}

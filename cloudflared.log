@@ -1,0 +1,31 @@
+{"level":"info","time":"2025-11-03T11:20:20Z","message":"Thank you for trying Cloudflare Tunnel. Doing so, without a Cloudflare account, is a quick way to experiment and try it out. However, be aware that these account-less Tunnels have no uptime guarantee, are subject to the Cloudflare Online Services Terms of Use (https://www.cloudflare.com/website-terms/), and Cloudflare reserves the right to investigate your use of Tunnels for violations of such terms. If you intend to use Tunnels in production you should use a pre-created named tunnel by following: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps"}
+{"level":"info","time":"2025-11-03T11:20:20Z","message":"Requesting new quick Tunnel on trycloudflare.com..."}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"+--------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"|  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"|  https://ipod-moving-nutrition-specialist.trycloudflare.com                                |"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"+--------------------------------------------------------------------------------------------+"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"Cannot determine default configuration path. No file [config.yml config.yaml] in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"Version 2025.10.1 (Checksum 272c1fabc6297302cbb187f4e603d4be4330907b537354a443ee154c4e0ed8a3)"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"GOOS: windows, GOVersion: go1.24.9, GoArch: amd64"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"Settings: map[ha-connections:1 logfile:cloudflared.log loglevel:info no-autoupdate:true protocol:quic url:http://127.0.0.1:8001]"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"cloudflared will not automatically update on Windows systems."}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"Generated Connector ID: 5e4172a0-9466-4aac-abe5-263a2b2a2feb"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"Initial protocol quic"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"ICMP proxy will use 192.168.1.28 as source for IPv4"}
+{"level":"info","time":"2025-11-03T11:20:25Z","message":"ICMP proxy will use 2401:4900:8fce:2e32:96a3:c5f:ba0:bfff in zone Wi-Fi as source for IPv6"}
+{"level":"error","originCertPath":"","time":"2025-11-03T11:20:26Z","message":"Cannot determine default origin certificate path. No file cert.pem in [~/.cloudflared ~/.cloudflare-warp ~/cloudflare-warp]. You need to specify the origin certificate path by specifying the origincert option in the configuration file, or set TUNNEL_ORIGIN_CERT environment variable"}
+{"level":"info","time":"2025-11-03T11:20:26Z","message":"cloudflared does not support loading the system root certificate pool on Windows. Please use --origin-ca-pool <PATH> to specify the path to the certificate pool"}
+{"level":"info","time":"2025-11-03T11:20:26Z","message":"ICMP proxy will use 192.168.1.28 as source for IPv4"}
+{"level":"info","event":0,"ip":"198.41.192.57","connIndex":0,"time":"2025-11-03T11:20:26Z","message":"Tunnel connection curve preferences: [X25519MLKEM768 CurveP256]"}
+{"level":"info","time":"2025-11-03T11:20:26Z","message":"ICMP proxy will use 2401:4900:8fce:2e32:96a3:c5f:ba0:bfff in zone Wi-Fi as source for IPv6"}
+{"level":"info","time":"2025-11-03T11:20:26Z","message":"Starting metrics server on 127.0.0.1:20241/metrics"}
+{"level":"info","event":0,"connection":"9e4411ca-d789-4439-9049-94dad8cace77","connIndex":0,"location":"maa05","ip":"198.41.192.57","protocol":"quic","time":"2025-11-03T11:20:26Z","message":"Registered tunnel connection"}
+{"level":"info","time":"2025-11-03T11:58:16Z","message":"Initiating graceful shutdown due to signal terminated ..."}
+{"level":"error","event":0,"ip":"198.41.192.57","connIndex":0,"error":"context canceled","time":"2025-11-03T11:58:16Z","message":"failed to run the datagram handler"}
+{"level":"error","event":0,"ip":"198.41.192.57","connIndex":0,"error":"accept stream listener encountered a failure while serving","time":"2025-11-03T11:58:16Z","message":"failed to serve tunnel connection"}
+{"level":"error","event":0,"ip":"198.41.192.57","connIndex":0,"error":"accept stream listener encountered a failure while serving","time":"2025-11-03T11:58:16Z","message":"Serve tunnel error"}
+{"level":"info","event":0,"ip":"198.41.192.57","connIndex":0,"time":"2025-11-03T11:58:16Z","message":"Retrying connection in up to 1s"}
+{"level":"error","connIndex":0,"time":"2025-11-03T11:58:16Z","message":"Connection terminated"}
+{"level":"error","time":"2025-11-03T11:58:16Z","message":"no more connections active and exiting"}
+{"level":"info","time":"2025-11-03T11:58:16Z","message":"Tunnel server stopped"}
+{"level":"info","time":"2025-11-03T11:58:16Z","message":"Metrics server stopped"}

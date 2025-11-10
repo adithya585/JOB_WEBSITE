@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h4 mb-3">Best-Suited Students: {{ job.title }}</h1>
+<div class="card">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-sm table-striped mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student (file)</th>
+            <th>Score</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in students %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><a href="/account/resumes/{{ s.id }}" class="link-primary text-decoration-none">{{ s.filename }}</a></td>
+            <td>{{ s.score }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-secondary" href="/account/resumes/{{ s.id }}">View</a>
+              <a class="btn btn-sm btn-outline-primary" href="/account/resumes/{{ s.id }}/download">Download</a>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="4" class="text-center text-muted py-4">No matches yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

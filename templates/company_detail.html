@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if request.query_params.get('max_photos') %}
+<div class="alert alert-info" role="alert">You've reached the maximum number of photos for this company.</div>
+{% endif %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-1">{{ company.name }}</h1>
+    <div class="text-muted small">{{ company.email or '—' }}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="/">Home</a>
+    {% if role == 'poster' %}
+    <a class="btn btn-primary btn-sm" href="/companies/{{ company.id }}/edit">Edit Profile</a>
+    {% endif %}
+    <a class="btn btn-outline-primary btn-sm" href="/company/jobs?company_id={{ company.id }}">View all jobs from this company</a>
+  </div>
+</div>
+
+{% if photos and photos|length > 0 %}
+<div class="mb-4">
+  <img src="/static/{{ photos[0].filename }}" class="img-fluid rounded w-100" alt="{{ company.name }} cover image" />
+  </div>
+{% endif %}
+
+{% if profile and profile.description %}
+<div class="card card-hover mb-4">
+  <div class="card-body">
+    <h2 class="h6 text-muted mb-2">About {{ company.name }}</h2>
+    <div>{{ profile.description | replace('\n', '<br>') | safe }}</div>
+  </div>
+</div>
+{% endif %}
+
+{% if photos and photos|length > 0 %}
+<div class="mb-4">
+  <h2 class="h6 text-muted mb-2">Photos</h2>
+  <div class="row g-3">
+    {% for p in photos %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a href="/static/{{ p.filename }}" target="_blank" class="d-block">
+        <img src="/static/{{ p.filename }}" class="img-fluid rounded" alt="{{ company.name }} photo" />
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  </div>
+{% endif %}
+
+<div class="card card-hover">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-striped table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Title</th>
+            <th scope="col">Location</th>
+            <th scope="col">Type</th>
+            <th scope="col">Skills</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for j in jobs %}
+          <tr>
+            <td>{{ j.id }}</td>
+            <td><a href="/jobs/{{ j.id }}" class="link-primary text-decoration-none">{{ j.title }}</a></td>
+            <td>{{ j.location or '-' }}</td>
+            <td>{{ j.job_type or '-' }}</td>
+            <td>{{ j.skills or '-' }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-center text-muted py-4">No jobs from this company yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

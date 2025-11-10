@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 col-lg-5">
+    <h1 class="h3 mb-4">Login</h1>
+    {% if request.query_params.get('error') %}
+      <div class="alert alert-danger" role="alert">Invalid email or password.</div>
+    {% endif %}
+    {% if request.query_params.get('error') == 'csrf' %}
+      <div class="alert alert-warning" role="alert">Session expired. Please try again.</div>
+    {% endif %}
+    <div class="card">
+      <div class="card-body">
+        <form method="post" action="/login">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" name="email" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input class="form-control" type="password" name="password" required />
+          </div>
+          <div class="d-grid mb-2">
+            <button class="btn btn-primary" type="submit">Login</button>
+          </div>
+          <div class="text-center small">
+            New here? <a href="/register">Create an account</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if role == 'poster' %}
+<div class="row g-4">
+  <div class="col-12">
+    <h1 class="h4 mb-0">My Account</h1>
+    <div class="text-muted">Signed in as <strong>{{ user.email }}</strong></div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 mb-0">Companies I Own</h2>
+          <a href="/company/register?next=/account" class="btn btn-sm btn-outline-primary">Register Company</a>
+        </div>
+        {% if companies %}
+          <ul class="list-group list-group-flush">
+            {% for c in companies %}
+              <li class="list-group-item d-flex justify-content-between align-items-center">
+                <span>{{ c.name }} <span class="text-muted small">({{ c.email or 'no email' }})</span></span>
+                <div class="d-inline-flex gap-2">
+                  <a href="/companies/{{ c.id }}" class="btn btn-sm btn-outline-primary">View</a>
+                  <a href="/companies/{{ c.id }}/edit" class="btn btn-sm btn-outline-secondary">Edit Profile</a>
+                  <a href="/admin/companies" class="btn btn-sm btn-outline-secondary">Manage</a>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="text-muted">You don't own any companies yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 mb-0">Jobs I Can Manage (Owned Companies)</h2>
+          <a href="/company/jobs/new" class="btn btn-sm btn-outline-primary">Post Job</a>
+        </div>
+        {% if jobs %}
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Title</th>
+                  <th>Company</th>
+                  <th>Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for j in jobs %}
+                <tr>
+                  <td>{{ j.id }}</td>
+                  <td><a href="/jobs/{{ j.id }}" class="link-primary text-decoration-none">{{ j.title }}</a></td>
+                  <td>{{ j.company.name if j.company else '-' }}</td>
+                  <td>{{ j.job_type or '-' }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <div class="text-muted">No jobs yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 mb-0">Insights: Views and Best-Suited Students</h2>
+        </div>
+        {% if job_rows %}
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Title</th>
+                <th>Views</th>
+                <th>Top Students</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in job_rows %}
+              <tr>
+                <td>{{ row.job.id }}</td>
+                <td>{{ row.job.title }}</td>
+                <td><a href="/account/jobs/{{ row.job.id }}/views" class="link-primary text-decoration-none">{{ row.views }}</a></td>
+                <td>
+                  {% if row.top_students %}
+                    <a href="/account/jobs/{{ row.job.id }}/best_students" class="link-primary text-decoration-none">{{ row.top_students | length }}</a>
+                  {% else %}
+                    <span class="text-muted">No matches yet</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <div class="text-muted">No insights to show yet.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="row g-4">
+  <div class="col-12">
+    <h1 class="h4 mb-0">My Account</h1>
+    <div class="text-muted">Signed in as <strong>{{ user.email }}</strong></div>
+  </div>
+  <div class="col-12">
+    <div class="card h-100">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Company</th>
+                <th>Type</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for j in liked_jobs %}
+              <tr>
+                <td>{{ j.id }}</td>
+                <td><a href="/jobs/{{ j.id }}" class="link-primary text-decoration-none">{{ j.title }}</a></td>
+                <td>{{ j.company.name if j.company else '-' }}</td>
+                <td>{{ j.job_type or '-' }}</td>
+              </tr>
+              {% else %}
+              <tr><td colspan="4" class="text-center text-muted py-4">You haven't liked any jobs yet.</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}
+
