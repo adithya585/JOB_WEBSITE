@@ -9,3 +9,7 @@ services:
       - key: JOBBOARD_SECRET_KEY
         generateValue: true
     healthCheckPath: /health
+    disk:
+      name: uploads
+      mountPath: /opt/render/project/src/static/uploads
+      sizeGB: 2
