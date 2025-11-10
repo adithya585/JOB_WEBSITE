@@ -42,13 +42,20 @@ docker run -p 8000:8000 -e JOBBOARD_SECRET_KEY=change-me jobboard:latest
 ```
 
 ## Deploy to Render
-1. Push this folder to a Git repo (GitHub/GitLab/Bitbucket).
-2. In Render, create a new Web Service.
-3. Select the repo. Render will detect `Dockerfile` via `render.yaml`.
-4. Environment: Docker. Plan: Free.
-5. Add env var (auto from render.yaml):
-   - JOBBOARD_SECRET_KEY (auto-generated; you can override)
-6. Deploy. After build, Render provides a public URL.
+1. Push this folder to GitHub (repo used here: `https://github.com/adithya585/JOB_WEBSITE`).
+2. In Render, click New → Web Service.
+3. Connect your GitHub and choose the repo. Render will detect `Dockerfile` via `render.yaml`.
+4. Settings:
+   - Environment: Docker
+   - Plan: Free
+   - Health Check Path: `/health`
+   - Auto deploy: Yes (recommended)
+5. Env vars (set automatically from `render.yaml`):
+   - `JOBBOARD_SECRET_KEY` (auto-generated; you can override with your own strong value)
+6. Persistent uploads (recommended): Add a Persistent Disk in Render so company photos persist across deploys.
+   - Mount path: `/opt/render/project/src/static/uploads`
+   - Size: e.g., 1–2 GB
+7. Click Create Web Service and wait for build. When live, visit the public URL.
 
 ## Dependencies
 - FastAPI, Uvicorn
